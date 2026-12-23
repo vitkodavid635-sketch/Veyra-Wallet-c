@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Veyra Wallet: скачать криптокошелёк</title>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1746e0;--deep:#0a1f66;--sky:#dce7ff;--white:#fff;--ac:#f1f7ff}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font:16px/1.5 Onest,system-ui,sans-serif;color:var(--deep);background:linear-gradient(105deg,#fff 55%,var(--sky) 55%);overflow:hidden}
+.app{height:100%;height:100dvh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) clamp(16px,5vw,72px) env(safe-area-inset-bottom)}
+header,nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0;gap:8px}
+h1,h2,.logo{font-family:Unbounded,system-ui,sans-serif;line-height:1.15}
+.logo{font-weight:700;color:var(--blue)}
+.btn{display:inline-block;background:var(--blue);color:#fff;border:0;border-radius:14px;padding:12px 22px;font:600 16px Onest,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+main{flex:1;min-height:0;display:grid;grid-template-columns:1.2fr 1fr;gap:24px}
+.text{display:flex;min-height:0;overflow:auto}
+.scene{display:none;margin:auto 0;width:100%}
+.scene.on{display:block}
+.scene>*{animation:left .8s cubic-bezier(.2,.8,.2,1) both}
+.scene>:nth-child(2){animation-delay:.2s}.scene>:nth-child(3){animation-delay:.4s}.scene>:nth-child(4){animation-delay:.6s}.scene>:nth-child(5){animation-delay:.8s}
+@keyframes left{from{opacity:0;transform:translateX(-80px)}}
+@keyframes right{from{opacity:0;transform:translateX(120%)}}
+h1{font-size:clamp(28px,5vw,62px)}
+h2{font-size:clamp(23px,3.4vw,42px)}
+p{margin-top:12px;max-width:52ch}
+ul{margin-top:14px;padding-left:20px}
+.promo{margin-top:10px;background:#fff;border-left:5px solid var(--blue);border-radius:12px;padding:8px 14px;max-width:560px;box-shadow:0 6px 20px #1746e01f}
+.promo b{display:block;color:var(--blue)}
+small{display:block;margin-top:10px;font-size:12px;opacity:.75;max-width:60ch}
+.stage{position:relative;min-height:0;min-width:0}
+.fit{position:absolute;left:50%;top:50%;width:290px;height:580px;transform:translate(-50%,-50%) scale(var(--s,1))}
+.phone{height:100%;background:#050505;color:#eee;border:8px solid var(--deep);border-radius:40px;overflow:hidden;position:relative;padding:22px 16px;animation:right 1s .7s cubic-bezier(.2,.8,.2,1) both;box-shadow:0 30px 60px #0a1f6655}
+.top{display:flex;gap:10px;align-items:center;font-weight:600}
+.ico{width:40px;height:40px;border-radius:12px;background:#1c1d1d;display:grid;place-items:center;color:var(--ac)}
+svg{width:26px;height:26px;fill:currentColor}
+.bal{margin-top:16px;border:1px solid #222;border-radius:22px;padding:14px;color:#888}
+.bal strong{display:block;font-size:36px;color:var(--ac)}
+.panel{position:absolute;left:0;right:0;bottom:0;background:#1c1d1d;border-radius:24px 24px 0 0;padding:16px;animation:up .6s both}
+@keyframes up{from{transform:translateY(100%)}}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.grid button,.colors button,.wide{border:0;border-radius:12px;background:#242525;color:#777;cursor:pointer;font:600 13px Onest,sans-serif;padding:8px;display:grid;place-items:center}
+.grid button[aria-pressed=true]{color:#fff}
+.colors{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.wide{width:100%;margin-top:8px;color:#fff}
+.row{display:flex;justify-content:space-between;background:#151616;border-radius:14px;padding:12px;margin-top:8px;font-size:14px}
+.row span:last-child{color:var(--ac)}
+.flake{position:absolute;top:-8px;border-radius:50%;background:#fff6;animation:fall linear infinite;pointer-events:none}
+@keyframes fall{to{transform:translateY(600px)}}
+nav{justify-content:center}
+.dot{width:28px;height:28px;border:0;background:none;cursor:pointer}
+.dot::after{content:"";display:block;height:8px;border-radius:4px;background:#1746e055}
+.dot[aria-current=true]::after{background:var(--blue)}
+.arrow{background:var(--sky);color:var(--deep);padding:6px 16px}
+:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
+@media(max-width:760px){
+ body{background:#fff;font-size:14px}
+ main{grid-template-columns:1fr;grid-template-rows:minmax(0,1.25fr) minmax(0,1fr);gap:8px}
+ .promo{padding:5px 10px;margin-top:6px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+header .btn,.scene .btn{visibility:hidden}
+.ready header .btn,.ready .scene .btn{visibility:visible;animation:pop .8s cubic-bezier(.2,1.8,.4,1) both,pulse 1.6s 1s infinite}
+@keyframes pop{from{opacity:0;transform:scale(.2)}}
+@keyframes pulse{50%{box-shadow:0 0 0 14px #1746e000}0%,100%{box-shadow:0 0 0 0 #1746e088}}
+h1{font-size:clamp(32px,6vw,76px)}h2{font-size:clamp(26px,4.2vw,54px)}
+.scene>h1,.scene>h2{animation:none}
+.w{display:inline-block;background:linear-gradient(100deg,var(--deep) 40%,#3b8bff 50%,var(--deep) 60%) 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:word .7s cubic-bezier(.2,1.6,.4,1) both,shine 4s 1s linear infinite}
+@keyframes word{from{opacity:0;transform:translateY(60px) scale(1.6) rotate(8deg)}}
+@keyframes shine{from{background-position:100%}to{background-position:-50%}}
+.promo b{font:700 clamp(17px,2.2vw,28px) Unbounded,sans-serif}
+.blob{position:fixed;z-index:-1;width:42vmax;height:42vmax;border-radius:50%;background:radial-gradient(#3b8bff55,transparent 68%);animation:drift 11s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(35vw,25vh) scale(1.3)}}
+.coin{position:fixed;bottom:-60px;z-index:-1;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#69a7ff,#1746e0);color:#fff;font-weight:600;opacity:.5;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-115vh) rotateY(900deg)}}
+.phone{border:3px solid #9aa4b5;border-radius:46px;padding:40px 16px 16px;box-shadow:0 0 0 2px #e8edf5,0 0 0 4px #5d6676,0 40px 60px #0a1f6666,inset 0 0 0 7px #000;animation:right 1.2s .7s both,sway 7s 1.9s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:perspective(900px) rotateY(0)}50%{transform:perspective(900px) rotateY(-14deg) rotateX(3deg) translateY(-8px)}}
+.phone::before{content:"21:09";position:absolute;top:13px;left:28px;right:28px;font:600 12px Onest,sans-serif}
+.phone::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,#ffffff1c 48%,transparent 60%) 0/300% 100%;animation:shine 6s linear infinite}
+.cam{position:absolute;top:14px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:radial-gradient(#26385f,#000 60%);box-shadow:0 0 0 2px #111}
+.bat{position:absolute;top:17px;right:28px;width:22px;height:10px;border:1px solid #fff;border-radius:3px;background:linear-gradient(90deg,#fff 70%,transparent 0)}
+.row{animation:left .6s both}.row:nth-child(2){animation-delay:.3s}.row:nth-child(3){animation-delay:.6s}
+.seg{flex:1;max-width:110px;height:24px;border:0;background:none;cursor:pointer}
+.seg i{display:block;height:6px;border-radius:3px;background:linear-gradient(var(--blue),var(--blue)) no-repeat #1746e033;background-size:var(--p,0%) 100%}
+@media(prefers-reduced-motion:reduce){.w{color:var(--deep)}}
+
+.w{background:none;color:var(--deep);animation:word .6s cubic-bezier(.2,1.6,.4,1) both}
+.ready header .btn,.ready .scene .btn{animation:pop .8s both,beat 1.6s 1s infinite}
+@keyframes beat{50%{transform:scale(1.07)}}
+.phone::after{background:linear-gradient(115deg,transparent 35%,#ffffff1c 48%,transparent 60%);animation:glare 6s linear infinite}
+@keyframes glare{from{transform:translateX(-100%)}60%,to{transform:translateX(100%)}}
+.blob,.coin,.flake,.phone{will-change:transform}
+.lite .blob,.lite .coin,.lite .flake:nth-of-type(2n),.lite .phone::after{display:none}
+.lite .phone{animation:right .8s .3s both;will-change:auto;box-shadow:0 0 0 3px #5d6676,inset 0 0 0 7px #000}
+.off *,.off *::after{animation-play-state:paused!important}
+</style>
+</head>
+<body>
+<div class="blob"></div><div class="app">
+<header><span class="logo">Veyra Wallet</span><a class="btn" href="veyra-wallet.apk" download="veyra-wallet.apk">Скачать</a></header>
+<main>
+<div class="text">
+<section class="scene on">
+ <h1>Добро пожаловать в Veyra</h1>
+ <p>Ваш первый криптокошелёк, в котором всё понятно с первого экрана.</p>
+ <p>Без верификации. Вывод прямо на карту.</p>
+</section>
+<section class="scene">
+ <h2>Что такое криптокошелёк?</h2>
+ <p>Это приложение, где вы видите свою криптовалюту, получаете и отправляете её. Похоже на банковское приложение, только для крипты.</p>
+ <ul><li>Общий баланс на главном экране, его можно скрыть.</li><li>Переводы и получение средств.</li><li>Crypto Pay и вывод на карту.</li></ul>
+ <p>Никому не сообщайте пароли, коды и секретную фразу, даже «поддержке».</p>
+</section>
+<section class="scene">
+ <h2>Три отдельные акции</h2>
+ <div class="promo"><b>+3% в VEYRA, до $15</b>За отправку или получение от $20 на Veyra-кошелёк.</div>
+ <div class="promo"><b>+5% сверху</b>Если отправили и получили в течение 24 часов.</div>
+ <div class="promo"><b>Приведи друга</b>Вам $10, другу $5.</div>
+ <small>Это разные акции. Перед участием проверьте их условия.</small>
+</section>
+<section class="scene">
+ <h2>Настройте под себя</h2>
+ <p>11 значков кошелька, 6 цветов интерфейса и зимний снег.</p>
+ <p>Попробуйте прямо на телефоне: нажмите на значок или цвет.</p>
+</section>
+<section class="scene">
+ <h2>Скачайте Veyra Wallet</h2>
+ <p>Приложение для Android. Без верификации, с выводом на карту.</p>
+ <p><a class="btn" href="veyra-wallet.apk" download="veyra-wallet.apk">Скачать APK</a></p>
+ <p>С телефона: скачайте и откройте файл. С компьютера: скачайте и перенесите файл на телефон.</p>
+ <small>Курс криптовалют меняется, вы можете потерять часть вложенных денег.</small>
+</section>
+</div>
+<div class="stage"><div class="fit"><div class="phone" id="phone"><i class="cam"></i><i class="bat"></i>
+ <div class="top"><span class="ico" id="logo"></span>Основной кошелёк</div>
+ <div class="bal">Общий баланс<strong>$246,74</strong>пример</div>
+ <div id="screen"></div>
+</div></div></div>
+</main>
+<nav><button class="btn arrow" id="play">Пауза</button></nav>
+</div>
+<script>
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+const svg=d=>`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+const icons=[
+'<path d="M5 4h3l4 13 4-13h3l-5.500 16h-3z"/>',
+'<path d="M2 5h5l5 9 5-9h5l-9 15h-2z"/>',
+'<path d="M12 1q1.500 9.500 11 11-9.500 1.500-11 11-1.500-9.500-11-11 9.500-1.500 11-11z"/>',
+'<path d="M6 4h12l4 6H2zM2 11h20L12 22z"/>',
+'<circle cx="12" cy="12" r="7"/><ellipse cx="12" cy="12" rx="11.500" ry="3.500" transform="rotate(-25 12 12)" fill="none" stroke="currentColor" stroke-width="1.500"/>',
+'<path d="M2 7l5 4 5-7 5 7 5-4-3 10H5zM5 19h14v2H5z"/>',
+'<path d="M6 10V8a6 6 0 0112 0v2h2v12H4V10zm3 0h6V8a3 3 0 00-6 0z"/>',
+'<path d="M15 1L4 14h7l-2 9 11-13h-7z"/>',
+'<path d="M12 2l9 5-9 5-9-5zM3 9l8 4.500V22l-8-4.500zM21 9v8.500L13 22v-8.500z"/>',
+'<path d="M13 1c1 7 7 7 7 14a8 8 0 01-16 0c0-4 2-6 4-8 0 3 1 4 2 4 3-3 3-6 3-10z"/>',
+'<path d="M3 3q9 0 8 8-8 1-8-8zm18 0q0 9-8 8-1-8 8-8zM3 21q0-9 8-8 1 8-8 8zm18 0q-9 0-8-8 8-1 8 8z"/>'];
+const colors=[['Мята','#6ff5c8'],['Океан','#7fb0ff'],['Аметист','#b98cff'],['Роза','#ff7fb0'],['Янтарь','#ffd184'],['Графит','#f1f7ff']];
+let icon=6,color=5,snow=true,cur=0,timer;
+const row=(a,b)=>`<div class="row"><span>${a}</span><span>${b}</span></div>`;
+const screens=[
+ row('Без верификации','✓')+row('Вывод на карту','✓')+row('Crypto Pay','✓'),
+ row('Отправить','↑')+row('Получить','↓')+row('На карту','→'),
+ row('Перевод от $20','+3%')+row('За 24 часа','+5%')+row('Друг','$10 + $5'),
+ '',
+ row('veyra-wallet.apk','↓')+row('Android','✓')];
+function custom(){
+ $('#screen').innerHTML=`<div class="panel"><b>Оформление кошелька</b><div class="grid">${icons.map((d,i)=>`<button data-i="${i}" aria-label="Значок ${i+1}" aria-pressed="${i==icon}">${svg(d)}</button>`).join('')}</div><div class="colors">${colors.map((c,i)=>`<button data-c="${i}" style="color:${c[1]}">${i==color?'✓ ':''}${c[0]}</button>`).join('')}</div><button class="wide" data-s>${snow?'Выключить':'Включить'} снег</button></div>`;
+}
+function apply(){
+ $('#logo').innerHTML=svg(icons[icon]);
+ $('#phone').style.setProperty('--ac',colors[color][1]);
+ all('.flake').forEach(f=>f.hidden=!snow);
+}
+function show(n){
+ cur=(n+5)%5;
+ all('.scene').forEach((s,i)=>s.classList.toggle('on',i==cur));
+ all('.dot').forEach((d,i)=>d.setAttribute('aria-current',i==cur));
+ $('.text').scrollTop=0;
+ if(cur==3)custom();else $('#screen').innerHTML=screens[cur];
+}
+const stop=()=>setPaused(true);
+let t=0,paused=false;const seen=new Set(),dur=[7,12,12,10,6];
+function setPaused(v){paused=v;$('#play').textContent=v?'Смотреть':'Пауза'}
+function go(n){show(n);t=0;seen.add(cur);all('.seg i').forEach((e,i)=>e.style.setProperty('--p',i<cur?'100%':'0%'))}
+for(let i=0;i<5;i++){const d=document.createElement('button');d.className='seg';d.ariaLabel='Часть '+(i+1);d.innerHTML='<i></i>';d.onclick=()=>go(i);$('nav').append(d)}
+$('#play').onclick=()=>{if($('#play').textContent=='Сначала'){go(0);setPaused(false)}else setPaused(!paused)};
+all('h1,h2').forEach(h=>h.innerHTML=h.textContent.split(' ').map((w,i)=>`<span class="w" style="animation-delay:${i*.18}s,1s">${w}</span>`).join(' '));
+for(let i=0;i<(innerWidth<760?5:10);i++){const c=document.createElement('i');c.className='coin';c.textContent=i%2?'$':'V';c.style.cssText=`left:${i*10+3}%;animation-duration:${9+i%4*3}s;animation-delay:-${i*1.7}s`;document.body.append(c)}
+$('#phone').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;stop();
+ if(b.dataset.i)icon=+b.dataset.i;
+ if(b.dataset.c)color=+b.dataset.c;
+ if('s' in b.dataset)snow=!snow;
+ custom();apply();
+};
+for(let i=0;i<14;i++){const f=document.createElement('i'),z=2+Math.random()*4;f.className='flake';f.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;animation-duration:${5+Math.random()*7}s;animation-delay:-${Math.random()*9}s`;$('#phone').append(f)}
+new ResizeObserver(([e])=>$('.fit').style.setProperty('--s',Math.min(1.15,e.contentRect.height/590,e.contentRect.width/300))).observe($('.stage'));
+go(0);apply();
+if((navigator.deviceMemory||8)<=4||(navigator.hardwareConcurrency||8)<=4)document.body.classList.add('lite');
+document.onvisibilitychange=()=>document.body.classList.toggle('off',document.hidden);
+setInterval(()=>{
+ if(paused||document.hidden)return;
+ t+=.1;
+ all('.seg i')[cur].style.setProperty('--p',Math.min(100,t/dur[cur]*100)+'%');
+ if(cur==4&&t>=4&&seen.size==5)document.body.classList.add('ready');
+ if(t>=dur[cur]){if(cur<4)go(cur+1);else{setPaused(true);$('#play').textContent='Сначала'}}
+},100);
+</script>
+</body>
+</html>
